@@ -9,7 +9,6 @@ public class Nodo {
         this.Dato = Dato;
     }
 
-
     public Nodo() {
         Liga = null;
         Dato = "";
@@ -30,7 +29,4 @@ public class Nodo {
     public void setDato(String Dato) {
         this.Dato = Dato;
     }
-
-
-
 }

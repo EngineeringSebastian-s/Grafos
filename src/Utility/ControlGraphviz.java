@@ -7,9 +7,9 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 public class ControlGraphviz {
-    ControlGraphviz(){}
+    ControlGraphviz() {}
 
-    public static void Generate(String st){
+    public static void Generate(String st) {
         CrearArchivo(st);
         CrearIMG();
         AbrirIMG();
@@ -42,31 +42,31 @@ public class ControlGraphviz {
     public static void CrearArchivo(String Statemant) {
         try {
             String root = System.getProperty("user.dir");
-            FileWriter a = new FileWriter(root+"\\src\\Utility\\ConfigGraphviz.txt");
+            FileWriter a = new FileWriter(root + "\\src\\Utility\\ConfigGraphviz.txt");
             BufferedWriter escribir = new BufferedWriter(a);
             escribir.write(Statemant);
             escribir.close();
         } catch (Exception ex) {
-            System.out.println("No se ha podido generar la imagen: "+ex.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + ex.getMessage());
         }
     }
 
     public static void Agregar(String Statemant) {
         try {
             String root = System.getProperty("user.dir");
-            FileWriter a = new FileWriter(root+"\\src\\Utility\\ConfigGraphviz.txt", true);
+            FileWriter a = new FileWriter(root + "\\src\\Utility\\ConfigGraphviz.txt", true);
             BufferedWriter escribir = new BufferedWriter(a);
             escribir.write(Statemant);
             escribir.close();
         } catch (Exception ex) {
-            System.out.println("No se ha podido generar la imagen: "+ex.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + ex.getMessage());
         }
     }
 
     public static void Vaciar() {
         try {
             String root = System.getProperty("user.dir");
-            FileWriter escritor = new FileWriter(root+"\\src\\Utility\\ConfigGraphviz.txt");
+            FileWriter escritor = new FileWriter(root + "\\src\\Utility\\ConfigGraphviz.txt");
             escritor.write(""); //
             escritor.close();
         } catch (IOException e) {
@@ -77,9 +77,9 @@ public class ControlGraphviz {
     public static void CrearIMG() {
         try {
             String root = System.getProperty("user.dir");
-            String dotPath = root+"\\libraries\\Graphviz\\dot.exe";
-            String fileInputPath = root+"\\src\\Utility\\ConfigGraphviz.txt";
-            String fileOutputPath = root+"\\src\\View\\Graph.jpg";
+            String dotPath = root + "\\libraries\\Graphviz\\dot.exe";
+            String fileInputPath = root + "\\src\\Utility\\ConfigGraphviz.txt";
+            String fileOutputPath = root + "\\src\\View\\Graph.jpg";
 
             String tParam = "-Tjpg";
             String tOParam = "-o";
@@ -95,17 +95,17 @@ public class ControlGraphviz {
 
             rt.exec(cmd);
         } catch (IOException e) {
-            System.out.println("No se ha podido generar la imagen: "+e.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + e.getMessage());
         } catch (IllegalArgumentException e) {
-            System.out.println("No se ha podido generar la imagen: "+e.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + e.getMessage());
         } catch (SecurityException e) {
-            System.out.println("No se ha podido generar la imagen: "+e.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + e.getMessage());
         } catch (NullPointerException e) {
-            System.out.println("No se ha podido generar la imagen: "+e.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + e.getMessage());
         } catch (UnsupportedOperationException e) {
-            System.out.println("No se ha podido generar la imagen: "+e.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + e.getMessage());
         } catch (Exception e) {
-            System.out.println("No se ha podido generar la imagen: "+e.getMessage());
+            System.out.println("No se ha podido generar la imagen: " + e.getMessage());
         }
     }
 }
